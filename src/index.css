@@ -1,5 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600&display=swap");
 
+/* Global styles */
+
 * {
   margin: 0;
   padding: 0;
@@ -18,11 +20,12 @@ h3 {
   font-family: "Cinzel", serif;
 }
 
+/* Title section */
+
 h1 {
   font-size: 3rem;
   font-weight: 600;
   letter-spacing: 2px;
-
   text-align: center;
   margin-top: 60px;
   margin-bottom: 20px;
@@ -33,87 +36,277 @@ h2 {
   font-weight: 400;
   color: #625c54;
   font-size: 1.1rem;
-  margin-top: 15px;
-
-  max-width: 700px;
+  max-width: 800px;
   margin: 15px auto 0;
+  padding: 0 20px;
   line-height: 1.6;
 }
 
-/* Container for all twelve gods */
+/* Search bar */
 
-.gods-grid {
+.search-bar {
+  display: block;
+  width: 90%;
+  max-width: 600px;
+
+  margin: 35px auto;
+  padding: 16px 24px;
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: 22px;
+  font-weight: 500;
+
+  color: #292521;
+  background-color: #faf8f3;
+
+  border: 1px solid #b08d57;
+  border-radius: 4px;
+
+  box-shadow: 0 3px 12px rgba(41, 37, 33, 0.06);
+  transition: all 0.2s ease;
+
+  /* Owl icon */
+
+  background-image: url("./icons/athena-owl-traced.svg");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 32px;
+  padding-right: 60px;
+}
+
+.search-bar::placeholder {
+  color: #756c61;
+  font-style: italic;
+}
+
+.search-bar:hover {
+  border-color: #927143;
+}
+
+.search-bar:focus {
+  outline: none;
+  border-color: #927143;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(176, 141, 87, 0.15);
+}
+
+.search-bar::-webkit-search-cancel-button {
+  display: none;
+}
+
+/* Entries grid */
+
+.entries-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 40px;
+  grid-template-columns: 1fr;
+  gap: 30px;
 
   max-width: 1000px;
-  margin: 60px auto;
+  margin: 40px auto 60px;
   padding: 0 20px;
 }
 
-/* Individual god card */
+/* Entry card */
 
-.god-card {
+.entry-card {
+  display: grid;
+  grid-template-columns: 40% minmax(0, 1fr);
+
   background-color: #ffffff;
-  padding: 8px 8px 0;
+  padding: 8px;
   border-radius: 4px;
+  border: 1px solid #e1d8ca;
   overflow: hidden;
+
+  box-shadow: 0 4px 16px rgba(41, 37, 33, 0.05);
 }
 
-/* Classical painting */
+/* Entry image */
 
-.god-image {
+.entry-image {
   display: block;
   width: 100%;
   aspect-ratio: 3 / 4;
+
   object-fit: cover;
   object-position: center;
   border-radius: 2px;
 }
 
-/* White information section */
+/* Entry content */
 
-.god-content {
-  padding: 28px 30px 32px;
+.entry-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  padding: 24px 28px;
 }
 
-/* Name of the deity */
+/* Entry heading */
 
-.god-name {
+.entry-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin-bottom: 6px;
+}
+
+/* Entry name */
+
+.entry-name {
   font-family: "Cinzel", serif;
-  font-size: 28px;
+  font-size: 32px;
   font-weight: 600;
   color: #292521;
-  margin-bottom: 8px;
 }
 
-/* Position / domain */
+/* Entry category */
 
-.god-position {
+.entry-category {
+  font-family: "Cinzel", serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: #b08d57;
+}
+
+.entry-category::before {
+  content: "·";
+  margin-right: 12px;
+}
+
+/* Entry title */
+
+.entry-title {
   font-family: "Cormorant Garamond", serif;
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 600;
   color: #b08d57;
-  margin-bottom: 18px;
+
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+
+  border-bottom: 1px solid #ded3c0;
 }
 
-/* Description */
+/* Entry description */
 
-.god-description {
+.entry-description {
   font-family: "Cormorant Garamond", serif;
-  font-size: 19px;
+  font-size: 21px;
   font-weight: 500;
-  line-height: 1.5;
+  line-height: 1.6;
   color: #756c61;
-  text-align: justify;
+}
+
+/* Related entries section */
+
+.entry-related {
+  margin-top: auto;
+  padding-top: 28px;
+}
+
+.entry-related-title {
+  font-family: "Cinzel", serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #625c54;
+
+  margin-bottom: 12px;
+}
+
+/* Related entries list */
+
+.entry-related-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Individual related entry */
+
+.entry-related-item {
+  display: inline-block;
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: 17px;
+  font-weight: 600;
+  text-transform: capitalize;
+
+  color: #927143;
+  background-color: #faf8f3;
+
+  border: 1px solid #b08d57;
+  border-radius: 3px;
+
+  padding: 6px 14px;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.entry-related-item:hover {
+  background-color: #b08d57;
+  color: #ffffff;
+  border-color: #b08d57;
+}
+
+.entry-related-item:active {
+  transform: scale(0.96);
+  background-color: #927143;
+}
+
+.entry-related-item:focus-visible {
+  outline: 2px solid #b08d57;
+  outline-offset: 3px;
 }
 
 /* Mobile responsiveness */
 
 @media (max-width: 700px) {
-  .gods-grid {
+  h1 {
+    font-size: 2rem;
+    margin-top: 35px;
+  }
+
+  h2 {
+    font-size: 0.95rem;
+  }
+
+  .entries-grid {
+    gap: 25px;
+    padding: 0 15px;
+  }
+
+  .entry-card {
     grid-template-columns: 1fr;
-    gap: 30px;
+  }
+
+  .entry-content {
+    padding: 20px;
+  }
+
+  .entry-name {
+    font-size: 28px;
+  }
+
+  .entry-description {
+    font-size: 19px;
+  }
+
+  .entry-title {
+    font-size: 20px;
+  }
+
+  .entry-related {
+    padding-top: 24px;
+  }
+
+  .search-bar {
+    font-size: 19px;
   }
 }
